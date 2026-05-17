@@ -1,0 +1,21 @@
+name: Test tap
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install formula
+        run: brew install --build-from-source ./Formula/ascii-motion.rb
+
+      - name: Test formula
+        run: brew test ./Formula/ascii-motion.rb

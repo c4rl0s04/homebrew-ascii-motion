@@ -25,7 +25,9 @@ class AsciiMotion < Formula
     virtualenv_create(libexec, "python3.13")
 
     resources.each do |resource|
-      system libexec/"bin/python", "-m", "pip", "install", "--no-deps", resource.cached_download
+      wheel = buildpath/File.basename(resource.url)
+      cp resource.cached_download, wheel
+      system libexec/"bin/python", "-m", "pip", "install", "--no-deps", wheel
     end
 
     system libexec/"bin/python", "-m", "pip", "install", "--no-deps", "--no-build-isolation", "."

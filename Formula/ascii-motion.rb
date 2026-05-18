@@ -22,7 +22,15 @@ class AsciiMotion < Formula
   end
 
   def install
-    virtualenv_install_with_resources
+    virtualenv_create(libexec, "python3.13")
+
+    resources.each do |resource|
+      resource.fetch
+      system libexec/"bin/python", "-m", "pip", "install", "--no-deps", resource.cached_download
+    end
+
+    system libexec/"bin/python", "-m", "pip", "install", "--no-deps", "--no-build-isolation", "."
+    bin.install_symlink libexec/"bin/ascii-motion"
   end
 
   test do

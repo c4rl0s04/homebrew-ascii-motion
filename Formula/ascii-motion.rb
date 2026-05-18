@@ -25,7 +25,6 @@ class AsciiMotion < Formula
     virtualenv_create(libexec, "python3.13")
 
     resources.each do |resource|
-      resource.fetch
       system libexec/"bin/python", "-m", "pip", "install", "--no-deps", resource.cached_download
     end
 

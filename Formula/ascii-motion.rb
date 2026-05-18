@@ -3,8 +3,8 @@ class AsciiMotion < Formula
 
   desc "Video-to-ASCII playback for modern ANSI terminals"
   homepage "https://github.com/c4rl0s04/ascii-motion"
-  url "https://github.com/c4rl0s04/ascii-motion/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "d17490620f0b2ffd33c4cb3d67a96174b4834c6de2ad2b8d517c2b8eb755aa9e"
+  url "https://github.com/c4rl0s04/ascii-motion/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "d99ea464833e0a2b0859f4ac0bc1b8bc02ba81b117cd78c2fd325c911456df80"
   license "MIT"
   head "https://github.com/c4rl0s04/ascii-motion.git", branch: "master"
 

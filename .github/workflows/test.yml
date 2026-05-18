@@ -14,8 +14,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Register local tap
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/c4rl0s04"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/c4rl0s04/homebrew-ascii-motion"
+
       - name: Install formula
-        run: brew install --build-from-source ./Formula/ascii-motion.rb
+        run: |
+          if [ "$(uname -m)" != "arm64" ]; then
+            echo "Skipping install because this formula currently targets Apple Silicon."
+            exit 0
+          fi
+          brew install --build-from-source c4rl0s04/ascii-motion/ascii-motion
 
       - name: Test formula
-        run: brew test ./Formula/ascii-motion.rb
+        run: |
+          if [ "$(uname -m)" != "arm64" ]; then
+            echo "Skipping test because this formula currently targets Apple Silicon."
+            exit 0
+          fi
+          brew test c4rl0s04/ascii-motion/ascii-motion
